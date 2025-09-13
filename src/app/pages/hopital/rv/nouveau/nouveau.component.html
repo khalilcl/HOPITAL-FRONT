@@ -1,0 +1,110 @@
+<!-- Breadcrumb -->
+<div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">
+    <h5 class="mb-0">
+        Add User
+    </h5>
+    <ol class="breadcrumb list-unstyled mt-0 mb-0 p-0">
+        <li class="breadcrumb-item d-inline-block position-relative">
+            <a routerLink="/dashboard" class="d-inline-block position-relative">
+                <i class="material-symbols-outlined">
+                    home
+                </i>
+                Dashboard
+            </a>
+        </li>
+        <li class="breadcrumb-item d-inline-block position-relative">
+            Users
+        </li>
+        <li class="breadcrumb-item d-inline-block position-relative">
+            Add User
+        </li>
+    </ol>
+</div>
+
+<!-- Add User -->
+<form [formGroup]="formulaire" (submit)="save()">
+    <div class="row">
+        <div class="col-lg-12">
+            <mat-card class="add-user-card mb-25 border-radius d-block bg-white border-0 shadow-none">
+                <mat-card-content>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <mat-form-field>
+                                    <mat-label>
+                                        Choisir un medecin
+                                    </mat-label>
+                                    <mat-select formControlName="medecin">
+                                        <ng-container *ngFor="let item of listData">
+                                            <mat-option  value="{{ item.id }}">
+                                                {{ item.full_name }} [{{ item.specialite }}]
+                                            </mat-option>
+                                        </ng-container>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3">
+                            <div class="form-group">
+                                <mat-form-field>
+                                    <mat-label>
+                                        Date rendez-vous
+                                    </mat-label>
+                                    <mat-select formControlName="jour">
+                                        <ng-container *ngFor="let jour of joursAVenir">
+                                            <mat-option value="{{ jour['value']}}">
+                                                {{ jour['value']}}
+                                            </mat-option>
+                                        </ng-container>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3">
+                            <div class="form-group">
+                                <mat-form-field>
+                                    <mat-label>
+                                        Heure rendez-vous
+                                    </mat-label>
+                                    <mat-select  formControlName="heure">
+                                        <ng-container *ngFor="let h of heures">
+                                            <mat-option value="{{ h.value }}">
+                                                {{ h.value }}
+                                            </mat-option>
+                                        </ng-container>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+    <mat-card
+        class="mb-25 border-radius d-block bg-transparent p-0 border-0 shadow-none"
+    >
+        <mat-card-content>
+            <div style="height: 40px;">
+                <span style="color: #f51616; font-weight: bold;">{{ error }}</span>
+                <span style="color: #2c2c88; font-weight: bold;">{{ sending }}</span>
+                <span style="color: #51e051; font-weight: bold;">{{ success }}</span>
+            </div>
+            <div class="form-btn-box">
+                <button type="button" mat-button color="warn">
+                    Cancel
+                </button>
+                <button type="submit" mat-button color="primary">
+                    <i class="material-symbols-outlined">
+                        add
+                    </i>
+                    Enregister
+                </button>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</form>

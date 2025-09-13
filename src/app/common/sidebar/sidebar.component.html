@@ -1,0 +1,172 @@
+<div
+    [ngClass]="{'active': isSidebarToggled}"
+    class="sidebar-area bg-white transition active"
+    [class.dark-sidebar]="themeService.isSidebarDark()"
+    [class.hide-sidebar]="themeService.isHideSidebar()"
+    [class.card-borderd]="themeService.isCardBordered()"
+    [class.component-dark-theme]="themeService.isDark()"
+    [class.right-sidebar]="themeService.isRightSidebar()"
+    [class.component-body-bg-color]="themeService.isBodyBG()"
+    [class.component-rtl-enabled]="themeService.isRTLEnabled()"
+    [class.card-with-box-shadow]="themeService.isCardWithBoxShadow()"
+>
+    <div class="logo bg-white">
+        <a routerLink="/dashboard" class="d-flex align-items-center position-relative">
+            <img src="images/logo-icon.svg" class="position-relative" alt="logo-icon">
+            <span class="fw-bold text-black lh-1 transition position-relative">
+                Trezo
+            </span>
+        </a>
+    </div>
+    <div
+        (click)="toggle()"
+        class="burger-menu transition"
+        [ngClass]="{'active': isSidebarToggled}"
+    >
+        <span class="top-bar transition d-block bg-black"></span>
+        <span class="middle-bar transition d-block bg-black"></span>
+        <span class="bottom-bar transition d-block bg-black"></span>
+    </div>
+    <ng-scrollbar visibility="hover">
+        <div class="sidebar-inner">
+            <div class="sidebar-menu">
+                <mat-accordion>
+                    <span class="sub-title d-block fw-medium text-uppercase">
+                        MAIN
+                    </span>
+                    <mat-expansion-panel (opened)="panelOpenState.set(true)" (closed)="panelOpenState.set(false)">
+                        <mat-expansion-panel-header>
+                            <mat-panel-title>
+                                <i class="material-symbols-outlined">
+                                    dashboard
+                                </i>
+                                <span class="title">
+                                    Dashboard
+                                </span>
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <ul class="sidebar-sub-menu">
+                            <li class="sidemenu-item">
+                                <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="sidemenu-link">
+                                    Accueil
+                                </a>
+                            </li>
+                        </ul>
+                    </mat-expansion-panel>
+
+                    <span class="sub-title d-block fw-medium text-uppercase">
+                        APPS & PAGES
+                    </span>
+
+
+                    <mat-expansion-panel (opened)="panelOpenState.set(true)" (closed)="panelOpenState.set(false)">
+                        <mat-expansion-panel-header>
+                            <mat-panel-title>
+                                <i class="material-symbols-outlined">
+                                    person
+                                </i>
+                                <span class="title">
+                                    Rendez-vous
+                                </span>
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <ul class="sidebar-sub-menu" *ngIf="rolePatient">
+                            <li class="sidemenu-item">
+                                <a routerLink="rv" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="sidemenu-link">
+                                    Liste
+                                </a>
+                            </li>
+                            <li class="sidemenu-item" *ngIf="role == 'patient'">
+                                <a routerLink="rv/nouveau" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="sidemenu-link">
+                                    Nouveau
+                                </a>
+                            </li>
+                        </ul>
+                    </mat-expansion-panel>
+
+
+                    <mat-expansion-panel (opened)="panelOpenState.set(true)" (closed)="panelOpenState.set(false)" *ngIf="roleAdmin">
+                        <mat-expansion-panel-header>
+                            <mat-panel-title>
+                                <i class="material-symbols-outlined">
+                                    person
+                                </i>
+                                <span class="title">
+                                    Medecin
+                                </span>
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <ul class="sidebar-sub-menu">
+                            <li class="sidemenu-item">
+                                <a routerLink="medecin" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="sidemenu-link">
+                                    Liste
+                                </a>
+                            </li>
+                            <li class="sidemenu-item">
+                                <a routerLink="medecin/nouveau" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="sidemenu-link">
+                                    Nouveau
+                                </a>
+                            </li>
+                        </ul>
+                    </mat-expansion-panel>
+
+                    <mat-expansion-panel (opened)="panelOpenState.set(true)" (closed)="panelOpenState.set(false)" *ngIf="roleMedecin">
+                        <mat-expansion-panel-header>
+                            <mat-panel-title>
+                                <i class="material-symbols-outlined">
+                                    person
+                                </i>
+                                <span class="title">
+                                    Patient
+                                </span>
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <ul class="sidebar-sub-menu">
+                            <li class="sidemenu-item">
+                                <a routerLink="patient" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="sidemenu-link">
+                                    Liste
+                                </a>
+                            </li>
+                        </ul>
+                    </mat-expansion-panel>
+
+                    <mat-expansion-panel (opened)="panelOpenState.set(true)" (closed)="panelOpenState.set(false)" *ngIf="roleAdmin">
+                        <mat-expansion-panel-header>
+                            <mat-panel-title>
+                                <i class="material-symbols-outlined">
+                                    person
+                                </i>
+                                <span class="title">
+                                    Admin
+                                </span>
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <ul class="sidebar-sub-menu">
+                            <li class="sidemenu-item">
+                                <a routerLink="admin" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="sidemenu-link">
+                                    Liste
+                                </a>
+                            </li>
+                            <li class="sidemenu-item">
+                                <a routerLink="admin/nouveau" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="sidemenu-link">
+                                    Nouveau
+                                </a>
+                            </li>
+                        </ul>
+                    </mat-expansion-panel>
+
+
+                    <span class="sub-title d-block fw-medium text-uppercase">
+                        OTHERS
+                    </span>
+                    <a routerLink="/authentication/logout" class="sidebar-menu-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                        <i class="material-symbols-outlined">
+                            logout
+                        </i>
+                        <span class="title">Logout</span>
+                    </a>
+                </mat-accordion>
+            </div>
+        </div>
+    </ng-scrollbar>
+</div>

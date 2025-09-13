@@ -1,0 +1,70 @@
+<div
+    class="sign-in-area"
+    [class.dark-theme]="themeService.isDark()"
+    style="padding-top: 0; padding-bottom: 0;"
+>
+    <div
+        class="trezo-form ml-auto mr-auto"
+        [class.component-dark-theme]="themeService.isDark()"
+        [class.component-rtl-enabled]="themeService.isRTLEnabled()"
+    >
+        <div class="row align-items-center">
+            <div class="col-lg-6 col-md-12 order-2 order-lg-1">
+                <div class="form-image">
+                    <img src="images/sign-in.jpg" alt="sign-in-image" style="height: 100%">
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-12 order-1 order-lg-2">
+                <div class="form-content">
+                    <div class="logo">
+                        <h2>Se connecter</h2>
+                        <br>
+                    </div>
+
+                    <form [formGroup]="formulaire" (ngSubmit)="onSubmit()">
+                        <div class="form-group">
+                            <label class="main-label d-block fw-medium text-black">
+                                Email Address
+                            </label>
+                            <mat-form-field>
+                                <mat-label>
+                                    Email
+                                </mat-label>
+                                <input matInput formControlName="email">
+                            </mat-form-field>
+                        </div>
+                        <div class="form-group">
+                            <label class="main-label d-block fw-medium text-black">
+                                Password
+                            </label>
+                            <mat-form-field>
+                                <mat-label>
+                                    Type password
+                                </mat-label>
+                                <input matInput type="password"  formControlName="password">
+                            </mat-form-field>
+                        </div>
+
+
+                        <div style="height: 20px;">
+                            <span style="color: #f51616; font-weight: bold;">{{ error }}</span>
+                            <span style="color: #2c2c88; font-weight: bold;">{{ sending }}</span>
+                            <span style="color: #51e051; font-weight: bold;">{{ success }}</span>
+                        </div>
+
+                        <button type="submit" mat-button>
+                            <i class="material-symbols-outlined">
+                                login
+                            </i>
+                            Se connecter
+                        </button>
+                        <p class="info">
+                            Je suis un patient, Je n'ai pas de compte.
+                            <a routerLink="/authentication/register" class="fw-semibold text-primary">Je m'inscrire</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

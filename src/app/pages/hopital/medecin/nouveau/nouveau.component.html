@@ -1,0 +1,106 @@
+<!-- Breadcrumb -->
+<div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">
+    <h5 class="mb-0">
+        Ajout Medecin
+    </h5>
+    <ol class="breadcrumb list-unstyled mt-0 mb-0 p-0">
+        <li class="breadcrumb-item d-inline-block position-relative">
+            <a routerLink="/dashboard" class="d-inline-block position-relative">
+                <i class="material-symbols-outlined">
+                    home
+                </i>
+                Dashboard
+            </a>
+        </li>
+    </ol>
+</div>
+
+<!-- Add User -->
+<form [formGroup]="formulaire" (ngSubmit)="save()">
+    <div class="row">
+        <div class="col-lg-12">
+            <mat-card class="add-user-card mb-25 border-radius d-block bg-white border-0 shadow-none">
+                <mat-card-content>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <mat-form-field>
+                                    <mat-label>Prenom</mat-label>
+                                    <input matInput placeholder="Saisir le prenom..." formControlName="prenom">
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <mat-form-field>
+                                    <mat-label>Nom</mat-label>
+                                    <input matInput placeholder="Saisir le nom..." formControlName="nom">
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <mat-form-field>
+                                    <mat-label>Telephone</mat-label>
+                                    <input matInput placeholder="Saisir le telephone..." formControlName="phone">
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <mat-form-field>
+                                    <mat-label>Specialite</mat-label>
+                                    <input matInput placeholder="Saisir le nom..." formControlName="specialite" >
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <mat-form-field>
+                                    <mat-label>Email</mat-label>
+                                    <input matInput placeholder="Saisir l'email..." formControlName="email">
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <mat-form-field>
+                                    <mat-label>Mot de passe</mat-label>
+                                    <input matInput placeholder="Saisir le mot de passe..." formControlName="password" type="password">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+    <mat-card
+        class="mb-25 border-radius d-block bg-transparent p-0 border-0 shadow-none"
+    >
+        <mat-card-content>
+            <div style="height: 40px;">
+                <span style="color: #f51616; font-weight: bold;">{{ error }}</span>
+                <span style="color: #2c2c88; font-weight: bold;">{{ sending }}</span>
+                <span style="color: #51e051; font-weight: bold;">{{ success }}</span>
+            </div>
+            <div class="form-btn-box">
+                <button type="button" mat-button color="warn">
+                    Cancel
+                </button>
+                <button type="submit" mat-button color="primary">
+                    <i class="material-symbols-outlined">
+                        add
+                    </i>
+                    Enregister
+                </button>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</form>

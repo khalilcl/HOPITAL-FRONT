@@ -1,0 +1,78 @@
+<!-- Breadcrumb -->
+<div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">
+    <h5 class="mb-0">
+        Nouveau medecin
+    </h5>
+    <ol class="breadcrumb list-unstyled mt-0 mb-0 p-0">
+        <li class="breadcrumb-item d-inline-block position-relative">
+            <a routerLink="/dashboard" class="d-inline-block position-relative">
+                <i class="material-symbols-outlined">
+                    home
+                </i>
+                Accueil
+            </a>
+        </li>
+        <li class="breadcrumb-item d-inline-block position-relative">
+            Admin
+        </li>
+        <li class="breadcrumb-item d-inline-block position-relative">
+            Nouveau
+        </li>
+    </ol>
+</div>
+
+<!-- Team Members -->
+<mat-card class="team-member-card mb-25 border-radius d-block bg-white border-0 shadow-none">
+    <mat-card-header>
+        <mat-card-title>
+            <a class="add-btn" routerLink="/dashboard/medecin/nouveau" mat-button>
+                <i class="material-symbols-outlined">
+                    add
+                </i>
+                Ajouter un admin
+            </a>
+        </mat-card-title>
+        <mat-card-subtitle>
+            <form class="search-box position-relative">
+                <label>
+                    <i class="material-symbols-outlined">
+                        search
+                    </i>
+                </label>
+                <input type="text" class="input-search" placeholder="Search member here.....">
+            </form>
+        </mat-card-subtitle>
+    </mat-card-header>
+</mat-card>
+<div
+    class="row"
+    [class.component-rtl-enabled]="themeService.isRTLEnabled()"
+>
+
+    <div class="table-wrap">
+        <table id="myTable" aria-describedby="tableDesc">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Prenom-Nom</th>
+                <th>Email</th>
+                <th>Telephone</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let item of listData">
+                <td>{{ item.id }}</td>
+                <td>{{ item.full_name }}</td>
+                <td>{{ item.email }}</td>
+                <td>{{ item.phone }}</td>
+                <td></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Pagination -->
+<mat-card class="pagination-card mb-25 border-radius d-block bg-white border-0 shadow-none">
+</mat-card>
